@@ -1,6 +1,7 @@
 import { AppLoop } from './app-loop.js';
 import { drawRect, drawText } from './render.js';
 import { isFullScreen } from './utils.js';
+import { version } from './version.generated.js';
 
 const FULL_SCREEN_CLASS_NAME = 'fullscreen-mode';
 
@@ -15,6 +16,9 @@ export const makeDefaultApp = (canvas: HTMLCanvasElement): AppLoop => {
   let isUserInteractionRegistered = false;
   
   const appLoop = new AppLoop();
+
+  // @todo João, preciso implementar um classe para gerenciar o input da tela touch, tipo um 'touchController'
+  // isso para normalizar multiplos toques simultâneos e padrozinar o pointer event no navegador...
 
   canvas.addEventListener('pointerdown', (event) => {
     isUserInteractionRegistered = true;
@@ -90,8 +94,10 @@ export const makeDefaultApp = (canvas: HTMLCanvasElement): AppLoop => {
     }
     else
     {
-      drawText(ctx, 'Por favor, toque na tela', 250, 250, 24);
+      drawText(ctx, 'Por favor, toque na tela', 250, 250, 18);
     }
+
+    drawText(ctx, 'version: ' + version, 12, 12, 12, 'white', 'monospace', 'left', 'top');
   })
 
   return appLoop;
