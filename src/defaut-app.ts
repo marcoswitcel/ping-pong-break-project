@@ -1,6 +1,7 @@
 import { AppLoop } from './app-loop.js';
 import { drawRect, drawText } from './render.js';
 import { isFullScreen } from './utils.js';
+import { version } from './version.generated.js';
 
 const FULL_SCREEN_CLASS_NAME = 'fullscreen-mode';
 
@@ -95,6 +96,8 @@ export const makeDefaultApp = (canvas: HTMLCanvasElement): AppLoop => {
     {
       drawText(ctx, 'Por favor, toque na tela', 250, 250, 18);
     }
+
+    drawText(ctx, 'version: ' + version, 12, 12, 12, 'white', 'monospace', 'left', 'top');
   })
 
   return appLoop;
