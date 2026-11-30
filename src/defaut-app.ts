@@ -1,3 +1,4 @@
+import { AppContext } from './app-context.js';
 import { AppLoop } from './app-loop.js';
 import { drawRect, drawText } from './render.js';
 import { isFullScreen } from './utils.js';
@@ -5,7 +6,7 @@ import { version } from './version.generated.js';
 
 const FULL_SCREEN_CLASS_NAME = 'fullscreen-mode';
 
-export const makeDefaultApp = (canvas: HTMLCanvasElement): AppLoop => {
+export const makeDefaultApp = (canvas: HTMLCanvasElement): AppLoop<AppContext> => {
   const ctx = canvas.getContext('2d');
 
   if (!ctx) throw new Error('ctx não criado com sucesso!');
@@ -15,7 +16,7 @@ export const makeDefaultApp = (canvas: HTMLCanvasElement): AppLoop => {
   const marginY = canvas.height * .08;
   let isUserInteractionRegistered = false;
   
-  const appLoop = new AppLoop();
+  const appLoop = new AppLoop(new AppContext());
 
   // @todo João, preciso implementar um classe para gerenciar o input da tela touch, tipo um 'touchController'
   // isso para normalizar multiplos toques simultâneos e padrozinar o pointer event no navegador...
@@ -79,7 +80,11 @@ export const makeDefaultApp = (canvas: HTMLCanvasElement): AppLoop => {
   });
   
   
-  appLoop.add((timestamp: number, deltaTime: number) => {
+  appLoop.add((appContext: AppContext, timestamp: number, deltaTime: number) => {
+
+    // @todo João, quando tiver o scene maneger implementado mover esse código para 'cena in-game'
+    // @todo João, não esquecer de pegar a parte sobre a history que foi implementado no jogo da velha
+
     // update
     rect.x = point.x;
     rect.y = point.y - marginY;
