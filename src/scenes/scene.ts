@@ -4,7 +4,7 @@ export class Scene<AppContext> {
 
   private appContext: AppContext;
 
-  private readonly title: string;
+  readonly title: string;
 
   /**
    * Construtor base das cenas
