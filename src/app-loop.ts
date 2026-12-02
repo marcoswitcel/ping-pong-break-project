@@ -7,6 +7,12 @@
 export type HandleLoop<AppContext> = (appContext: AppContext, timestamp: number, deltaTime: number) => void; 
 
 export class AppLoop<AppContext> {
+
+  /**
+   * Contexto da aplicação
+   */
+  public appContext: AppContext;
+
   /**
    * RequestAnimationFrame handleId para cancelamento
    */
@@ -21,8 +27,6 @@ export class AppLoop<AppContext> {
    * controle interno para calcular o deltaTime
    */
   private lastTimestmap = 0;
-
-  private appContext: AppContext;
 
   constructor(appContext: AppContext) {
     this.appContext = appContext;

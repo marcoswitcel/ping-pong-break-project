@@ -2,7 +2,7 @@
 
 export class Scene<AppContext> {
 
-  private appContext: AppContext;
+  appContext: AppContext;
 
   readonly title: string;
 
