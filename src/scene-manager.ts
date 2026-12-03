@@ -47,7 +47,11 @@ export class SceneManager<AppContext> {
       this.current.setup();
       
       // atualiza título da página
-      this.updateTitle(this.current.title)
+      this.updateTitle(this.current.title);
+
+      // @todo João, avaliar se vai precisar do css...
+
+      this.attachElementsToContainer();
     }
   }
 
@@ -83,5 +87,17 @@ export class SceneManager<AppContext> {
 
   setEntering(scene: Scene<AppContext>) {
     this.entering = scene;
+  }
+
+  attachElementsToContainer() {
+    if (!this.rootElement) return; 
+
+    this.rootElement.setAttribute('class', `app-root ${this.current?.sceneName}`);
+    
+    // @todo joão, avaliar se o canvas vai ter tratamento especial ou se as cenas do jogo vão setar seus canvas
+    if (this.current?.rootElement) {
+      this.rootElement.innerHTML = '';
+      this.rootElement.appendChild(this.current.rootElement);
+    }
   }
 }

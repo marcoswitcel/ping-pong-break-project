@@ -16,7 +16,7 @@ export class InGameScene extends Scene<AppContext> {
    * @param appContext 
    */
   constructor(appContext: AppContext) {
-    super(appContext, 'Ping Pon Breaker - Jogando');
+    super(appContext, 'in-game-scene', 'Ping Pon Breaker - Jogando');
   }
   
   public setup(): void {

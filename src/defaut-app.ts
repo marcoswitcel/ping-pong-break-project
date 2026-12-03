@@ -8,12 +8,12 @@ import { version } from './version.generated.js';
 
 const FULL_SCREEN_CLASS_NAME = 'fullscreen-mode';
 
-export const makeDefaultApp = (canvas: HTMLCanvasElement): AppLoop<AppContext> => {
+export const makeDefaultApp = (appElement: HTMLElement, canvas: HTMLCanvasElement): AppLoop<AppContext> => {
   const ctx = canvas.getContext('2d');
 
   if (!ctx) throw new Error('ctx não criado com sucesso!');
 
-  const sceneManager = new SceneManager<AppContext>(null, null);
+  const sceneManager = new SceneManager<AppContext>(appElement, null);
   const appContext = new AppContext(sceneManager, ctx);
   const appLoop = new AppLoop(appContext);
 
