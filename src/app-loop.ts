@@ -1,11 +1,18 @@
 
 /**
+ * @param appContext cintexto do app
  * @param timestamp timestamp acumulado desde a inicialização da página, gerenciado pelo navegador
  * @param deltaTime valor calculado para o frame atual
  */
-export type HandleLoop = (timestamp: number, deltaTime: number) => void; 
+export type HandleLoop<AppContext> = (appContext: AppContext, timestamp: number, deltaTime: number) => void; 
 
-export class AppLoop {
+export class AppLoop<AppContext> {
+
+  /**
+   * Contexto da aplicação
+   */
+  public appContext: AppContext;
+
   /**
    * RequestAnimationFrame handleId para cancelamento
    */
@@ -14,12 +21,16 @@ export class AppLoop {
   /**
    * Handles que serão executados, em ordem para cada frame
    */
-  private handles: HandleLoop[]  = [];
+  private handles: HandleLoop<AppContext>[]  = [];
 
   /**
    * controle interno para calcular o deltaTime
    */
   private lastTimestmap = 0;
+
+  constructor(appContext: AppContext) {
+    this.appContext = appContext;
+  }
 
   /**
    * Inicializa o "loop da aplicação"
@@ -42,7 +53,7 @@ export class AppLoop {
       try {
         const handle = this.handles[i];
         
-        handle(currentTimestamp, currentDt);
+        handle(this.appContext, currentTimestamp, currentDt);
       } catch (ex) {
         console.error('Erro no handler', ex);
       }
@@ -55,7 +66,7 @@ export class AppLoop {
    * 
    * @param handler 
    */
-  public add(handler: HandleLoop) {
+  public add(handler: HandleLoop<AppContext>) {
     this.handles.push(handler);
   }
 }
