@@ -1,5 +1,5 @@
 export class AppLoop {
-    constructor() {
+    constructor(appContext) {
         /**
          * RequestAnimationFrame handleId para cancelamento
          */
@@ -21,7 +21,7 @@ export class AppLoop {
             for (let i = 0; i < this.handles.length; i++) {
                 try {
                     const handle = this.handles[i];
-                    handle(currentTimestamp, currentDt);
+                    handle(this.appContext, currentTimestamp, currentDt);
                 }
                 catch (ex) {
                     console.error('Erro no handler', ex);
@@ -29,6 +29,7 @@ export class AppLoop {
             }
             this.handleId = requestAnimationFrame(this.handleLoop);
         };
+        this.appContext = appContext;
     }
     /**
      * Inicializa o "loop da aplicação"
