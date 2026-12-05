@@ -6,12 +6,8 @@ export class AppContext {
 
   sceneManager: SceneManager<AppContext>;
 
-  ctx: CanvasRenderingContext2D;
-
-
-  constructor(sceneManager: SceneManager<AppContext>, ctx: CanvasRenderingContext2D) {
+  constructor(sceneManager: SceneManager<AppContext>) {
     this.sceneManager = sceneManager;
-    this.ctx = ctx;
   }
 
   /**

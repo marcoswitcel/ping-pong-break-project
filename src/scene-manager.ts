@@ -84,6 +84,19 @@ export class SceneManager<AppContext> {
     this.current.render(timestamp);
   }
 
+  resize() {
+    if (!this.current) return;
+    
+    this.current.onResize();
+  }
+
+  backPressed() {
+    if (!this.current) return;
+    
+    if (this.current.onBackPressed()) {
+      history.pushState({ sceneName: this.current.sceneName }, '');
+    }
+  }
 
   setEntering(scene: Scene<AppContext>) {
     this.entering = scene;
