@@ -20,7 +20,7 @@ export class InGameScene extends Scene<AppContext> {
    * @param appContext 
    */
   constructor(appContext: AppContext) {
-    super(appContext, 'in-game-scene', 'Ping Pon Breaker - Jogando', getTemplateById('app-in-game-scene'));
+    super(appContext, 'in-game-scene', 'Ping Pong Breaker - Jogando', getTemplateById('app-in-game-scene'));
 
     const elements = this.query('.canvas-display');
 

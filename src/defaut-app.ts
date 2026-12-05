@@ -2,7 +2,7 @@ import { AppContext } from './app-context.js';
 import { AppLoop } from './app-loop.js';
 import { drawText } from './render.js';
 import { SceneManager } from './scene-manager.js';
-import { InGameScene } from './scenes/in-game-scene.js';
+import { MenuScene } from './scenes/menu-scene.js';
 import { isFullScreen } from './utils.js';
 import { version } from './version.generated.js';
 
@@ -58,7 +58,7 @@ export const makeDefaultApp = (appElement: HTMLElement): AppLoop<AppContext> => 
   });
 
   // @note João, avaliar isso aqui...
-  appContext.changeTo(new InGameScene(appContext));
+  appContext.changeTo(new MenuScene(appContext));
 
   return appLoop;
 }
