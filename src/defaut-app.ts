@@ -52,10 +52,14 @@ export const makeDefaultApp = (appElement: HTMLElement): AppLoop<AppContext> => 
   });
 
   // @todo João, condicionar esse draw...
-  appLoop.add((appContext: AppContext, timestamp: number, deltaTime: number) => {
-    // @tdo João, avaliar como fazer isso...
-    // drawText(ctx, 'version: ' + version, 12, 12, 12, 'white', 'monospace', 'left', 'top');
-  });
+  {
+    const divVersion = document.createElement('div');
+    
+    divVersion.classList.add('version-display');
+    divVersion.innerText = 'version: ' + version;
+    
+    document.body.appendChild(divVersion);
+  };
 
   // @note João, avaliar isso aqui...
   appContext.changeTo(new MenuScene(appContext));
