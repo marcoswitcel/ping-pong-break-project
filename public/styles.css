@@ -12,3 +12,26 @@
     touch-action: none;
 }
 
+.app-root.menu-scene .app-screen {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.app-root.menu-scene .title {
+    color: var(--font-color);
+    font-family: var(--font-family-title);
+    font-size: var(--font-size-title);
+    margin: 0 0 .35em;
+}
+
+.version-display {
+    position: fixed;
+    top: 0;
+    left: 0;
+    color: black;
+    font-family: monospace;
+}

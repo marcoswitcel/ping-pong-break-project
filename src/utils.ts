@@ -42,3 +42,13 @@ export function isMobileBrowser(): boolean {
   const userAgentsKnownToBeMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i;
   return userAgentsKnownToBeMobile.test(navigator.userAgent);
 }
+
+export function getTemplateById(id: string): HTMLTemplateElement {
+  const element = document.getElementById(id);
+  
+  if (element instanceof HTMLTemplateElement) return element;
+
+  console.assert(false, `O id '${id}' deveria referenciar um 'template', avaliar...`, element);
+  
+  return document.createElement('template');
+}
