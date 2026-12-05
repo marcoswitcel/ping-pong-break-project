@@ -1,4 +1,5 @@
 import { drawRect, drawText } from '../render.js';
+import { getTemplateById } from '../utils.js';
 import { Scene } from './scene.js';
 export class InGameScene extends Scene {
     /**
@@ -7,15 +8,31 @@ export class InGameScene extends Scene {
      * @param appContext
      */
     constructor(appContext) {
-        super(appContext, 'in-game-scene', 'Ping Pon Breaker - Jogando');
+        super(appContext, 'in-game-scene', 'Ping Pong Breaker - Jogando', getTemplateById('app-in-game-scene'));
         // @todo João, refatorar esses quatro campos aqui...
         this.rect = { x: 0, y: 0, width: 0, height: 0 };
         this.point = { x: 0, y: 0, };
         this.marginY = 0;
         this.isUserInteractionRegistered = false;
+        const elements = this.query('.canvas-display');
+        if (!(elements[0] instanceof HTMLCanvasElement)) {
+            console.assert(false, 'Não era um canvas....');
+            return;
+        }
+        this.canvas = elements[0];
+        const ctx = this.canvas.getContext('2d');
+        if (!ctx) {
+            console.assert(false, 'Não obteve o contexto 2d....');
+            return;
+        }
+        this.ctx = ctx;
     }
     setup() {
-        const canvas = this.appContext.ctx.canvas;
+        if (!this.canvas)
+            return;
+        const canvas = this.canvas;
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
         this.rect = { x: canvas.width * .5, y: canvas.height * .8, width: canvas.width * .10, height: canvas.width * .03 };
         this.point = { x: 0, y: 0, };
         this.marginY = canvas.height * .08;
@@ -53,14 +70,22 @@ export class InGameScene extends Scene {
         this.rect.y = this.point.y - this.marginY;
     }
     render(timestamp) {
+        if (!this.ctx)
+            return;
         // background
-        drawRect(this.appContext.ctx, 0, 0, this.appContext.ctx.canvas.width, this.appContext.ctx.canvas.height, 'blue');
+        drawRect(this.ctx, 0, 0, this.ctx.canvas.width, this.ctx.canvas.height, 'blue');
         if (this.isUserInteractionRegistered) {
             // paddle (renderiza centralizado)
-            drawRect(this.appContext.ctx, this.rect.x - this.rect.width / 2, this.rect.y - this.rect.height / 2, this.rect.width, this.rect.height, 'white');
+            drawRect(this.ctx, this.rect.x - this.rect.width / 2, this.rect.y - this.rect.height / 2, this.rect.width, this.rect.height, 'white');
         }
         else {
-            drawText(this.appContext.ctx, 'Por favor, toque na tela', 250, 250, 18);
+            drawText(this.ctx, 'Por favor, toque na tela', 250, 250, 18);
         }
+    }
+    onResize() {
+        if (!this.canvas)
+            return;
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
     }
 }
