@@ -42,8 +42,7 @@ export const makeDefaultApp = (appElement: HTMLElement): AppLoop<AppContext> => 
     sceneManager.backPressed();
   });
 
-  // history state temporário
-  history.pushState({ view: '[]' }, '');
+  
   
   // @todo João, não esquecer de pegar a parte sobre a history que foi implementado no jogo da velha
   appLoop.add((appContext: AppContext, timestamp: number, deltaTime: number) => {

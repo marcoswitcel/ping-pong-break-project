@@ -15,4 +15,8 @@ export class MenuScene extends Scene<AppContext> {
       this.context.changeTo(new InGameScene(this.context));
     });
   }
+
+  public onBackPressed(): boolean {
+    return false;
+  }
 }
