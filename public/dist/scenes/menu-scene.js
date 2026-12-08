@@ -11,4 +11,11 @@ export class MenuScene extends Scene {
             this.context.changeTo(new InGameScene(this.context));
         });
     }
+    /**
+     * O menu deixa fechar no mobile, por isso não bloqueia o retorno
+     * @returns false
+     */
+    onBackPressed() {
+        return false;
+    }
 }

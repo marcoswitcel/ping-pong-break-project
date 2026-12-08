@@ -27,6 +27,9 @@ export class SceneManager {
                 console.log('[SceneManager] cleanUp: ' + this.current.constructor.name);
                 this.current.cleanUp();
             }
+            else {
+                history.pushState({ sceneName: this.entering.sceneName }, '');
+            }
             this.current = this.entering;
             this.entering = null;
             console.log('[SceneManager] setup: ' + this.current.constructor.name);
@@ -72,6 +75,7 @@ export class SceneManager {
             return;
         if (this.current.onBackPressed()) {
             history.pushState({ sceneName: this.current.sceneName }, '');
+            this.updateTitle(this.current.title);
         }
     }
     setEntering(scene) {

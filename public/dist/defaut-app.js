@@ -35,8 +35,6 @@ export const makeDefaultApp = (appElement) => {
     window.addEventListener('popstate', (event) => {
         sceneManager.backPressed();
     });
-    // history state temporário
-    history.pushState({ view: '[]' }, '');
     // @todo João, não esquecer de pegar a parte sobre a history que foi implementado no jogo da velha
     appLoop.add((appContext, timestamp, deltaTime) => {
         appContext.sceneManager.changeIfNeeds();
