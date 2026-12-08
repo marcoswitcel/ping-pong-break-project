@@ -10,10 +10,17 @@ export class MenuScene extends Scene<AppContext> {
 
   public setup(): void {
     const [ button ] = this.query('#btn-action-play');
+    const [ buttonUpdate ] = this.query('#btn-action-update');
 
     button.addEventListener('click', () => {
       this.context.changeTo(new InGameScene(this.context));
     });
+
+    buttonUpdate.addEventListener('click', () => {
+      const url = new URL(window.location.href);
+      url.searchParams.set('timestamp', Date.now().toString());
+      window.location.href = url.toString();
+    })
   }
 
   /**
