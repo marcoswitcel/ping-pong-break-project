@@ -22,7 +22,7 @@ export const makeDefaultApp = (appElement: HTMLElement): AppLoop<AppContext> => 
       document.exitFullscreen();
     } else {
       document.body.classList.add(FULL_SCREEN_CLASS_NAME);
-      document.body.requestFullscreen();
+      document.body.requestFullscreen({ navigationUI: 'hide' });
     }
   });
 
