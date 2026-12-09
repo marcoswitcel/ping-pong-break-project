@@ -1,13 +1,14 @@
 import { AppContext } from '../app-context.js';
 import { drawRect, drawText } from '../render.js';
+import { Point, Rect } from '../shape.js';
 import { getTemplateById } from '../utils.js';
 import { Scene } from './scene.js';
 
+
 export class InGameScene extends Scene<AppContext> {
 
-  // @todo João, refatorar esses quatro campos aqui...
-  rect = { x: 0, y: 0, width: 0, height: 0 };
-  point = { x: 0, y: 0, };
+  paddleRect: Rect = { x: 0, y: 0, width: 0, height: 0 };
+  pointer: Point = { x: 0, y: 0, };
   marginY = 0;
   isUserInteractionRegistered = false;
 
@@ -48,44 +49,44 @@ export class InGameScene extends Scene<AppContext> {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    this.rect = { x: canvas.width * .5, y: canvas.height * .8, width: canvas.width * .10, height: canvas.width * .03 };
-    this.point = { x: 0, y: 0, };
+    this.paddleRect = { x: canvas.width * .5, y: canvas.height * .8, width: canvas.width * .10, height: canvas.width * .03 };
+    this.pointer = { x: 0, y: 0, };
     this.marginY = canvas.height * .08;
     this.isUserInteractionRegistered = false;
 
     canvas.addEventListener('pointerdown', (event) => {
       this.isUserInteractionRegistered = true;
   
-      this.point.x = event.clientX;
-      this.point.y = event.clientY;
+      this.pointer.x = event.clientX;
+      this.pointer.y = event.clientY;
     });
     
     canvas.addEventListener('pointerup', (event) => {
       this.isUserInteractionRegistered = true;
   
-      this.point.x = event.clientX;
-      this.point.y = event.clientY;
+      this.pointer.x = event.clientX;
+      this.pointer.y = event.clientY;
     });
     
     canvas.addEventListener('pointerenter', (event) => {
       this.isUserInteractionRegistered = true;
   
-      this.point.x = event.clientX;
-      this.point.y = event.clientY;
+      this.pointer.x = event.clientX;
+      this.pointer.y = event.clientY;
     });
     
     canvas.addEventListener('pointerout', (event) => {
       this.isUserInteractionRegistered = true;
   
-      this.point.x = event.clientX;
-      this.point.y = event.clientY;
+      this.pointer.x = event.clientX;
+      this.pointer.y = event.clientY;
     });
     
     canvas.addEventListener('pointermove', (event) => {
       this.isUserInteractionRegistered = true;
   
-      this.point.x = event.clientX;
-      this.point.y = event.clientY;
+      this.pointer.x = event.clientX;
+      this.pointer.y = event.clientY;
     });
   }
 
@@ -94,8 +95,8 @@ export class InGameScene extends Scene<AppContext> {
   }
 
   public update(timestamp: number): void {
-    this.rect.x = this.point.x;
-    this.rect.y = this.point.y - this.marginY;
+    this.paddleRect.x = this.pointer.x;
+    this.paddleRect.y = this.pointer.y - this.marginY;
   }
 
   public render(timestamp: number): void {
@@ -107,7 +108,7 @@ export class InGameScene extends Scene<AppContext> {
     if (this.isUserInteractionRegistered)
     {
       // paddle (renderiza centralizado)
-      drawRect(this.ctx, this.rect.x - this.rect.width / 2, this.rect.y - this.rect.height / 2, this.rect.width, this.rect.height, 'white');
+      drawRect(this.ctx, this.paddleRect.x - this.paddleRect.width / 2, this.paddleRect.y - this.paddleRect.height / 2, this.paddleRect.width, this.paddleRect.height, 'white');
     }
     else
     {
