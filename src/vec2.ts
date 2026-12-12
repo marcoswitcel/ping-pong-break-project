@@ -1,9 +1,24 @@
 
-export class Vec2 {
+/**
+ * Vector de dois componentes, formato sem os métodos para permitir interação com
+ * os objetos que tem a mesma forma porém não terão os métodos.
+ */
+export interface Vec2 {
+  x: number;
+  y: number;
+}
+
+/**
+ * Vector de dois componentes.
+ * Usado para vários fins, especialmente: representar posição, direção e forças em simulações.
+ */
+export class Vector2 implements Vec2 {
+
   x: number;
   y: number;
 
   /**
+   * Construtor default, montar um objeto com zeros
    * 
    * @param x 
    * @param y 
@@ -18,7 +33,7 @@ export class Vec2 {
    * @param otherVec 
    * @return 
    */
-  add(otherVec: Vec2): Vec2 {
+  add(otherVec: Vec2): Vector2 {
     this.x += otherVec.x;
     this.y += otherVec.y;
 
@@ -43,7 +58,7 @@ export class Vec2 {
    * @param scalarValue 
    * @returns 
    */
-  mul(scalarValue: number): Vec2 {
+  mul(scalarValue: number): Vector2 {
     this.x *= scalarValue;
     this.y *= scalarValue;
 
@@ -55,7 +70,7 @@ export class Vec2 {
    * @param scalarValue 
    * @returns 
    */
-  div(scalarValue: number): Vec2 {
+  div(scalarValue: number): Vector2 {
     this.x /= scalarValue;
     this.y /= scalarValue;
 
@@ -66,8 +81,8 @@ export class Vec2 {
    * Faz uma cópia do vetor
    * @returns 
    */
-  copy(): Vec2 {
-    return new Vec2(this.x, this.y);
+  copy(): Vector2 {
+    return new Vector2(this.x, this.y);
   }
 
   /**
@@ -84,7 +99,7 @@ export class Vec2 {
    * 
    * @returns  novo vetor
    */
-  normalized(): Vec2 {
+  normalized(): Vector2 {
     const length = this.length();
     
     if (length > 0)
@@ -92,7 +107,7 @@ export class Vec2 {
       return this.copy().div(length);
     }
   
-    return new Vec2(0, 0);
+    return new Vector2(0, 0);
   }
 
   /**
@@ -114,7 +129,7 @@ export class Vec2 {
    * @param otherVec 
    * @returns 
    */
-  mulVec(otherVec: Vec2): Vec2 {
+  mulVec(otherVec: Vec2): Vector2 {
     this.x *= otherVec.x;
     this.y *= otherVec.y;
 
