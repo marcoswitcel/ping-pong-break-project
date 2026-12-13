@@ -1,8 +1,9 @@
 import { AppContext } from '../app-context.js';
 import { Circle } from '../circle.js';
+import { LineSegmentConstraint } from '../constraints.js';
 import { PhysicalEntity } from '../physical-entity.js';
 import { PhysicsSolver } from '../physics-solver.js';
-import { drawCircle, drawRect, drawText } from '../render.js';
+import { drawCircle, drawLine, drawRect, drawText } from '../render.js';
 import { Point, Rect } from '../shape.js';
 import { getTemplateById } from '../utils.js';
 import { Vector2 } from '../vec2.js';
@@ -13,6 +14,7 @@ export class InGameScene extends Scene<AppContext> {
 
   physicsSolver: PhysicsSolver;
   paddleRect: Rect = { x: 0, y: 0, width: 0, height: 0 };
+  paddleLineSegment: LineSegmentConstraint | null = null;
   pointer: Point = { x: 0, y: 0, };
   marginY = 0;
   isUserInteractionRegistered = false;
@@ -29,8 +31,9 @@ export class InGameScene extends Scene<AppContext> {
     super(appContext, 'in-game-scene', 'Ping Pong Breaker - Jogando', getTemplateById('app-in-game-scene'));
 
     this.physicsSolver = new PhysicsSolver();
-    this.physicsSolver.gravity.set(0, .001);
-    this.physicsSolver.friction = 60;
+    // this.physicsSolver.substepping = 1;
+    // this.physicsSolver.gravity.set(0, .001);
+    // this.physicsSolver.friction = 30;
 
     const elements = this.query('.canvas-display');
 
@@ -98,7 +101,19 @@ export class InGameScene extends Scene<AppContext> {
       this.pointer.y = event.clientY;
     });
 
-    this.physicsSolver.entities.push(new PhysicalEntity(new Vector2(265, 200), new Vector2(0, 0), new Circle(new Vector2(250, 200), 10, '#FFF')));
+
+    // @todo joão, apenas código de teste
+    this.physicsSolver.entities.push(new PhysicalEntity(new Vector2(265, 200), new Vector2(), new Circle(new Vector2(250, 200), 10, '#FFF')));
+    this.physicsSolver.constraints.push(new LineSegmentConstraint(
+      new Vector2(225, 450),
+      new Vector2(305, 450),
+      1,
+    ));
+
+    
+    this.paddleLineSegment = new LineSegmentConstraint(new Vector2(225, 600), new Vector2(305, 600), 1);
+    this.physicsSolver.constraints.push(this.paddleLineSegment);
+
   }
 
   public cleanUp(): void {
@@ -109,7 +124,12 @@ export class InGameScene extends Scene<AppContext> {
     this.paddleRect.x = this.pointer.x;
     this.paddleRect.y = this.pointer.y - this.marginY;
 
-    this.physicsSolver.update(timestamp, this.context.currentDeltaTime);
+    if (this.paddleLineSegment) {
+      this.paddleLineSegment.start.y = this.paddleRect.y;
+      this.paddleLineSegment.end.y = this.paddleRect.y;
+    }
+
+    this.physicsSolver.update(this.context.currentDeltaTime / 1000);
   }
 
   public render(timestamp: number): void {
@@ -131,6 +151,12 @@ export class InGameScene extends Scene<AppContext> {
     for (let i = 0; i < this.physicsSolver.entities.length; i++) {
       const entity = this.physicsSolver.entities[i];
       drawCircle(this.ctx, entity.currentPosition.x, entity.currentPosition.y, entity.shape.radius, entity.shape.color);
+    }
+
+    for (let i = 0; i < this.physicsSolver.constraints.length; i++) {
+      const constraint = this.physicsSolver.constraints[i];
+      if (!(constraint instanceof LineSegmentConstraint)) continue;
+      drawLine(this.ctx, constraint.start, constraint.end, 'white', 2);
     }
   }
 
