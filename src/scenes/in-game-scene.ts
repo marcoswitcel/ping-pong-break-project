@@ -1,12 +1,17 @@
 import { AppContext } from '../app-context.js';
-import { drawRect, drawText } from '../render.js';
+import { Circle } from '../circle.js';
+import { Entity } from '../entity.js';
+import { PhysicsSolver } from '../physics-solver.js';
+import { drawCircle, drawRect, drawText } from '../render.js';
 import { Point, Rect } from '../shape.js';
 import { getTemplateById } from '../utils.js';
+import { Vector2 } from '../vec2.js';
 import { Scene } from './scene.js';
 
 
 export class InGameScene extends Scene<AppContext> {
 
+  physicsSolver: PhysicsSolver;
   paddleRect: Rect = { x: 0, y: 0, width: 0, height: 0 };
   pointer: Point = { x: 0, y: 0, };
   marginY = 0;
@@ -22,6 +27,10 @@ export class InGameScene extends Scene<AppContext> {
    */
   constructor(appContext: AppContext) {
     super(appContext, 'in-game-scene', 'Ping Pong Breaker - Jogando', getTemplateById('app-in-game-scene'));
+
+    this.physicsSolver = new PhysicsSolver();
+    this.physicsSolver.gravity.set(0, .001);
+    this.physicsSolver.friction = 60;
 
     const elements = this.query('.canvas-display');
 
@@ -88,6 +97,8 @@ export class InGameScene extends Scene<AppContext> {
       this.pointer.x = event.clientX;
       this.pointer.y = event.clientY;
     });
+
+    this.physicsSolver.entities.push(new Entity(new Vector2(265, 200), new Vector2(0, 0), new Circle(new Vector2(250, 200), 10, '#FFF')));
   }
 
   public cleanUp(): void {
@@ -97,6 +108,8 @@ export class InGameScene extends Scene<AppContext> {
   public update(timestamp: number): void {
     this.paddleRect.x = this.pointer.x;
     this.paddleRect.y = this.pointer.y - this.marginY;
+
+    this.physicsSolver.update(timestamp, this.context.currentDeltaTime);
   }
 
   public render(timestamp: number): void {
@@ -113,6 +126,11 @@ export class InGameScene extends Scene<AppContext> {
     else
     {
       drawText(this.ctx, 'Por favor, toque na tela', 250, 250, 18);
+    }
+
+    for (let i = 0; i < this.physicsSolver.entities.length; i++) {
+      const entity = this.physicsSolver.entities[i];
+      drawCircle(this.ctx, entity.currentPosition.x, entity.currentPosition.y, entity.shape.radius, entity.shape.color);
     }
   }
 
