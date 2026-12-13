@@ -1,5 +1,10 @@
-import { drawRect, drawText } from '../render.js';
+import { Circle } from '../circle.js';
+import { LineSegmentConstraint } from '../constraints.js';
+import { PhysicalEntity } from '../physical-entity.js';
+import { PhysicsSolver } from '../physics-solver.js';
+import { drawCircle, drawLine, drawRect, drawText } from '../render.js';
 import { getTemplateById } from '../utils.js';
+import { Vector2 } from '../vec2.js';
 import { Scene } from './scene.js';
 export class InGameScene extends Scene {
     /**
@@ -10,9 +15,14 @@ export class InGameScene extends Scene {
     constructor(appContext) {
         super(appContext, 'in-game-scene', 'Ping Pong Breaker - Jogando', getTemplateById('app-in-game-scene'));
         this.paddleRect = { x: 0, y: 0, width: 0, height: 0 };
+        this.paddleLineSegment = null;
         this.pointer = { x: 0, y: 0, };
         this.marginY = 0;
         this.isUserInteractionRegistered = false;
+        this.physicsSolver = new PhysicsSolver();
+        // this.physicsSolver.substepping = 1;
+        // this.physicsSolver.gravity.set(0, .001);
+        // this.physicsSolver.friction = 30;
         const elements = this.query('.canvas-display');
         if (!(elements[0] instanceof HTMLCanvasElement)) {
             console.assert(false, 'Não era um canvas....');
@@ -61,12 +71,22 @@ export class InGameScene extends Scene {
             this.pointer.x = event.clientX;
             this.pointer.y = event.clientY;
         });
+        // @todo joão, apenas código de teste
+        this.physicsSolver.entities.push(new PhysicalEntity(new Vector2(265, 200), new Vector2(), new Circle(new Vector2(250, 200), 10, '#FFF')));
+        this.physicsSolver.constraints.push(new LineSegmentConstraint(new Vector2(225, 450), new Vector2(305, 450), 1));
+        this.paddleLineSegment = new LineSegmentConstraint(new Vector2(225, 600), new Vector2(305, 600), 1);
+        this.physicsSolver.constraints.push(this.paddleLineSegment);
     }
     cleanUp() {
     }
     update(timestamp) {
         this.paddleRect.x = this.pointer.x;
         this.paddleRect.y = this.pointer.y - this.marginY;
+        if (this.paddleLineSegment) {
+            this.paddleLineSegment.start.y = this.paddleRect.y;
+            this.paddleLineSegment.end.y = this.paddleRect.y;
+        }
+        this.physicsSolver.update(this.context.currentDeltaTime / 1000);
     }
     render(timestamp) {
         if (!this.ctx)
@@ -79,6 +99,16 @@ export class InGameScene extends Scene {
         }
         else {
             drawText(this.ctx, 'Por favor, toque na tela', 250, 250, 18);
+        }
+        for (let i = 0; i < this.physicsSolver.entities.length; i++) {
+            const entity = this.physicsSolver.entities[i];
+            drawCircle(this.ctx, entity.currentPosition.x, entity.currentPosition.y, entity.shape.radius, entity.shape.color);
+        }
+        for (let i = 0; i < this.physicsSolver.constraints.length; i++) {
+            const constraint = this.physicsSolver.constraints[i];
+            if (!(constraint instanceof LineSegmentConstraint))
+                continue;
+            drawLine(this.ctx, constraint.start, constraint.end, 'white', 2);
         }
     }
     onResize() {

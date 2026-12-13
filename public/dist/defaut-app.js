@@ -37,6 +37,8 @@ export const makeDefaultApp = (appElement) => {
     });
     // @todo João, não esquecer de pegar a parte sobre a history que foi implementado no jogo da velha
     appLoop.add((appContext, timestamp, deltaTime) => {
+        appContext.currentTimestamp = timestamp;
+        appContext.currentDeltaTime = deltaTime;
         appContext.sceneManager.changeIfNeeds();
         appContext.sceneManager.execute(timestamp);
     });

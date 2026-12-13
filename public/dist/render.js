@@ -40,3 +40,41 @@ export function drawText(ctx, text, x, y, size, fillStyle = '#FFFFFF', fontFamil
     ctx.textBaseline = textBaseline;
     ctx.fillText(text, x, y);
 }
+/**
+ * @param ctx
+ * @param x
+ * @param y
+ * @param radius
+ * @param color
+ * @param strokeStyle
+ * @param lineWidth
+ */
+export function drawCircle(ctx, x, y, radius, color = null, strokeStyle = null, lineWidth = 0) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, 2 * Math.PI);
+    if (color) {
+        ctx.fillStyle = color;
+        ctx.fill();
+    }
+    if (strokeStyle && lineWidth) {
+        ctx.lineWidth = lineWidth;
+        ctx.strokeStyle = strokeStyle;
+        ctx.stroke();
+    }
+}
+/**
+ *
+ * @param ctx
+ * @param pointA
+ * @param pointB
+ * @param strokeStyle
+ * @param lineWidth
+ */
+export function drawLine(ctx, pointA, pointB, strokeStyle = '#FFFFFF', lineWidth = 1) {
+    ctx.beginPath();
+    ctx.moveTo(pointA.x, pointA.y);
+    ctx.lineTo(pointB.x, pointB.y);
+    ctx.lineWidth = lineWidth;
+    ctx.strokeStyle = strokeStyle;
+    ctx.stroke();
+}
