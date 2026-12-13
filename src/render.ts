@@ -1,3 +1,4 @@
+import { Vector2 } from './vec2.js';
 
 /**
  * 
@@ -42,4 +43,46 @@ export function drawText(ctx: CanvasRenderingContext2D, text: string, x: number,
   ctx.textAlign = textAlign;
   ctx.textBaseline = textBaseline;
   ctx.fillText(text, x, y);
+}
+
+/**
+ * @param ctx 
+ * @param x 
+ * @param y 
+ * @param radius
+ * @param color 
+ * @param strokeStyle
+ * @param lineWidth 
+ */
+export function drawCircle(ctx: CanvasRenderingContext2D, x: number, y: number, radius: number, color: string | null = null, strokeStyle: string | null = null, lineWidth = 0) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+
+  if (color) {
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+  
+  if (strokeStyle && lineWidth) {
+    ctx.lineWidth = lineWidth;
+    ctx.strokeStyle = strokeStyle;
+    ctx.stroke();
+  }
+}
+
+/**
+ * 
+ * @param ctx 
+ * @param pointA 
+ * @param pointB 
+ * @param strokeStyle 
+ * @param lineWidth 
+ */
+export function drawLine(ctx: CanvasRenderingContext2D, pointA: Vector2, pointB: Vector2, strokeStyle = '#FFFFFF', lineWidth = 1) {
+  ctx.beginPath();
+  ctx.moveTo(pointA.x, pointA.y);
+  ctx.lineTo(pointB.x, pointB.y);
+  ctx.lineWidth = lineWidth;
+  ctx.strokeStyle = strokeStyle;
+  ctx.stroke();
 }
