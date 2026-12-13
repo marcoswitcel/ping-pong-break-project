@@ -1,6 +1,6 @@
 import { AppContext } from '../app-context.js';
 import { Circle } from '../circle.js';
-import { Entity } from '../entity.js';
+import { PhysicalEntity } from '../physical-entity.js';
 import { PhysicsSolver } from '../physics-solver.js';
 import { drawCircle, drawRect, drawText } from '../render.js';
 import { Point, Rect } from '../shape.js';
@@ -98,7 +98,7 @@ export class InGameScene extends Scene<AppContext> {
       this.pointer.y = event.clientY;
     });
 
-    this.physicsSolver.entities.push(new Entity(new Vector2(265, 200), new Vector2(0, 0), new Circle(new Vector2(250, 200), 10, '#FFF')));
+    this.physicsSolver.entities.push(new PhysicalEntity(new Vector2(265, 200), new Vector2(0, 0), new Circle(new Vector2(250, 200), 10, '#FFF')));
   }
 
   public cleanUp(): void {

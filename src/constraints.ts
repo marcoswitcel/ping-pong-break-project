@@ -1,8 +1,8 @@
-import { Entity } from './entity.js';
+import { PhysicalEntity } from './physical-entity.js';
 import { calculateIntersectionOfLineSegments, isLineSegmentIntersecting, rotatePoint } from './math.js';
 import { Vector2 } from './vec2.js';
 
-export type ConstraintReportHandler =  (a: Entity, c: Constraint) => void;
+export type ConstraintReportHandler =  (a: PhysicalEntity, c: Constraint) => void;
 
 export class Constraint {
 
@@ -11,7 +11,7 @@ export class Constraint {
    * @param entities 
    * @param reportConstraint
    */
-  applyConstraint(entities: Entity[], reportConstraint: ConstraintReportHandler | null = null) {}
+  applyConstraint(entities: PhysicalEntity[], reportConstraint: ConstraintReportHandler | null = null) {}
 }
 
 export class CircleConstraint extends Constraint {
@@ -36,7 +36,7 @@ export class CircleConstraint extends Constraint {
    * 
    * @param entities 
    */
-  applyConstraint(entities: Entity[]) {
+  applyConstraint(entities: PhysicalEntity[]) {
     for (const entity of entities) {
       const toObj = entity.currentPosition.copy().sub(this.position);
       const dist = toObj.length();
@@ -99,7 +99,7 @@ export class RectangleConstraint extends Constraint {
    * 
    * @param entities 
    */
-  applyConstraint(entities: Entity[]) {
+  applyConstraint(entities: PhysicalEntity[]) {
     for (const entity of entities) {
       if (entity.currentPosition.y + entity.shape.radius > this.position.y + this.height / 2) {
         entity.oldPosition.y = this.position.y + this.height / 2 - entity.shape.radius + (entity.currentPosition.y - entity.oldPosition.y) * this.collisionElasticity;
@@ -160,7 +160,7 @@ export class LineSegmentConstraint extends Constraint {
    * @param entities 
    * @param reportConstraint
    */
-  applyConstraint(entities: Entity[], reportConstraint: ((a: Entity, c: Constraint) => void)|null): void {
+  applyConstraint(entities: PhysicalEntity[], reportConstraint: ((a: PhysicalEntity, c: Constraint) => void)|null): void {
     // @wip João, a constraint de linha é sensível e facilmente a bola atravessa a linha.
     // Um exemplo é quando a bola está perto da borda e a bola branca a atinge com velocidade elevada.
     // Acredito que o sistema de colisão das bolas a empurra para fora da constraint da linha...

@@ -11,7 +11,7 @@ const IdGenerator =  {
   }
 }
 
-export class Entity {
+export class PhysicalEntity {
   /**
    * @type {Vector2}
    */

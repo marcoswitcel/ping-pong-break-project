@@ -1,5 +1,5 @@
 import { Constraint, ConstraintReportHandler } from './constraints.js';
-import { Entity } from './entity.js';
+import { PhysicalEntity } from './physical-entity.js';
 import { Vector2 } from './vec2.js';
 
 
@@ -15,7 +15,7 @@ export class PhysicsSolver {
   
   substepping = 1;
   
-  entities: Entity[] = [];
+  entities: PhysicalEntity[] = [];
 
   constraints: Constraint[] = [];
 
@@ -30,14 +30,14 @@ export class PhysicsSolver {
    * da mesa.
    * Usar uma função diferente ou usar essa mesma?
    */
-  reportCollision: ((a: Entity, b: Entity) => void)|null = null;
+  reportCollision: ((a: PhysicalEntity, b: PhysicalEntity) => void)|null = null;
   
   /**
    * @note Não, ficou a coisa mais organizada do mundo mas funciona por hora...
    */
   reportConstraintMovement: ConstraintReportHandler | null = null;
   
-  reportStoped: ((a: Entity) => void) | null = null;
+  reportStoped: ((a: PhysicalEntity) => void) | null = null;
 
   /**
    * @todo João, o sub-stepping da física está produzindo resultado incorretos,
