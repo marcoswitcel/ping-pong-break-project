@@ -1,4 +1,4 @@
-import { Vector2 } from './vec2.js';
+import { Vec2, Vector2 } from './vec2.js';
 
 /**
  * Restringe um 'valor' entre dois limites: valor mínimo e máximo
@@ -137,3 +137,35 @@ export function toDegrees(radians: number): number {
 }
 
 
+/**
+ * Retorna o ponto mais próximo do segmento através de `closestX` e `closestY` e o fator `t` para indicar
+ * a posição ao longo do segmento.
+ * 
+ * @param p 
+ * @param a 
+ * @param b
+ * 
+ * @returns `closestX` e `closestY` definem o ponto mais próximo de P,
+ * dentro do segmento, com a informação de T é possível saber se esse ponto é A ou B.
+ */
+export function closestPointOnSegment(p: Readonly<Vector2>, a: Readonly<Vector2>, b: Readonly<Vector2>): { closestX: number, closestY: number, t: number } {
+  const ab = b.copy().sub(a);
+  
+  // lenth mas sem a raíz quadrada, por isso não usamos `ab.length()`
+  const abLenSq = ab.x * ab.x + ab.y * ab.y;
+
+  if (abLenSq === 0) {
+    return { closestX: a.x, closestY: a.y, t: 0 };
+  }
+
+  const ap = p.copy().sub(a);
+  // se no futuro precisar posso expor a posição sem o clamp
+  const rawT = (ap.x * ab.x + ap.y * ab.y) / abLenSq;
+  const t = Math.max(0, Math.min(1, rawT));
+
+  return {
+    closestX: a.x + t * ab.x,
+    closestY: a.y + t * ab.y,
+    t,
+  };
+}
