@@ -6,7 +6,7 @@ import { PhysicsSolver } from '../physics-solver.js';
 import { drawCircle, drawLine, drawRect, drawText } from '../render.js';
 import { Point, Rect } from '../shape.js';
 import { getTemplateById } from '../utils.js';
-import { Vector2 } from '../vec2.js';
+import { Vec2 } from '../vec2.js';
 import { Scene } from './scene.js';
 
 
@@ -103,15 +103,15 @@ export class InGameScene extends Scene<AppContext> {
 
 
     // @todo joão, apenas código de teste
-    this.physicsSolver.entities.push(new PhysicalEntity(new Vector2(265, 200), new Vector2(), new Circle(new Vector2(250, 200), 10, '#FFF')));
+    this.physicsSolver.entities.push(new PhysicalEntity(new Vec2(265, 200), new Vec2(), new Circle(new Vec2(250, 200), 10, '#FFF')));
     this.physicsSolver.constraints.push(new LineSegmentConstraint(
-      new Vector2(225, 450),
-      new Vector2(305, 450),
+      new Vec2(225, 450),
+      new Vec2(305, 450),
       1,
     ));
 
     
-    this.paddleLineSegment = new LineSegmentConstraint(new Vector2(225, 600), new Vector2(305, 600), 1);
+    this.paddleLineSegment = new LineSegmentConstraint(new Vec2(225, 600), new Vec2(305, 600), 1);
     this.physicsSolver.constraints.push(this.paddleLineSegment);
 
   }

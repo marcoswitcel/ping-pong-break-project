@@ -1,6 +1,6 @@
 import { Circle } from './circle.js';
 import { IN_MOVEMENT_THREASHOLD } from './physics-solver.js';
-import { Vector2 } from './vec2.js';
+import { Vec2 } from './vec2.js';
 
 export const symMarkedForRemoval = Symbol('Entity@markedForRemoval:boolean');
 
@@ -13,11 +13,11 @@ const IdGenerator =  {
 
 export class PhysicalEntity {
   /**
-   * @type {Vector2}
+   * @type {Vec2}
    */
   currentPosition;
   /**
-   * @type {Vector2}
+   * @type {Vec2}
    */
   oldPosition;
   /**
@@ -25,7 +25,7 @@ export class PhysicalEntity {
    */
   lastDt;
   /**
-   * @type {Vector2}
+   * @type {Vec2}
    */
   acceleration;
   /**
@@ -48,7 +48,7 @@ export class PhysicalEntity {
    * @param acceleration 
    * @param shape 
    */
-  constructor(currentPosition: Vector2, acceleration: Vector2, shape: Circle) {
+  constructor(currentPosition: Vec2, acceleration: Vec2, shape: Circle) {
     this.currentPosition = currentPosition;
     this.oldPosition = currentPosition;
     this.lastDt = 0;
@@ -83,15 +83,15 @@ export class PhysicalEntity {
    * 
    * @param acc 
    */
-  accelerate(acc: Vector2) {
+  accelerate(acc: Vec2) {
     this.acceleration.add(acc);
   }
 
   /**
    * @returns 
    */
-  getCurrentVelocity(): Vector2 {
-    return this.lastDt === 0 ? new Vector2() : this.currentPosition.copy().sub(this.oldPosition).div(this.lastDt);
+  getCurrentVelocity(): Vec2 {
+    return this.lastDt === 0 ? new Vec2() : this.currentPosition.copy().sub(this.oldPosition).div(this.lastDt);
   }
 
   /**

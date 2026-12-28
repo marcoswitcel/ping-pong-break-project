@@ -1,6 +1,6 @@
 import { PhysicalEntity } from './physical-entity.js';
 import { calculateIntersectionOfLineSegments, closestPointOnSegment, isLineSegmentIntersecting, rotatePoint } from './math.js';
-import { Vector2 } from './vec2.js';
+import { Vec2 } from './vec2.js';
 
 export type ConstraintReportHandler =  (a: PhysicalEntity, c: Constraint) => void;
 
@@ -16,7 +16,7 @@ export class Constraint {
 
 export class CircleConstraint extends Constraint {
 
-  position: Vector2;
+  position: Vec2;
 
   radius: number;
 
@@ -25,7 +25,7 @@ export class CircleConstraint extends Constraint {
    * @param position 
    * @param radius 
    */
-  constructor(position: Vector2, radius: number) {
+  constructor(position: Vec2, radius: number) {
     super();
 
     this.position = position;
@@ -54,7 +54,7 @@ export class RectangleConstraint extends Constraint {
   /**
    * position - centro do retângulo 
    */
-  position: Vector2;
+  position: Vec2;
   
   /**
    * width  
@@ -83,7 +83,7 @@ export class RectangleConstraint extends Constraint {
    * @param height
    * @param rotation
    */
-  constructor(position: Vector2, width: number, height: number, rotation: number, collisionElasticity: number = 1) {
+  constructor(position: Vec2, width: number, height: number, rotation: number, collisionElasticity: number = 1) {
     super();
 
     this.position = position;
@@ -131,11 +131,11 @@ export class LineSegmentConstraint extends Constraint {
   /**
    * start 
    */
-  start: Vector2;
+  start: Vec2;
   /**
    * end 
    */
-  end: Vector2;
+  end: Vec2;
   /**
    * rotation 
    */
@@ -147,7 +147,7 @@ export class LineSegmentConstraint extends Constraint {
    * @param end 
    * @param collisionElasticity
    */
-  constructor(start: Vector2, end: Vector2, collisionElasticity: number = 1) {
+  constructor(start: Vec2, end: Vec2, collisionElasticity: number = 1) {
     super();
 
     this.start = start;

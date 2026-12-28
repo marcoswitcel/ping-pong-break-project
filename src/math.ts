@@ -1,4 +1,4 @@
-import { Vec2, Vector2 } from './vec2.js';
+import { IVec2, Vec2 } from './vec2.js';
 
 /**
  * Restringe um 'valor' entre dois limites: valor mínimo e máximo
@@ -18,7 +18,7 @@ export function between(value: number, min: number, max: number): number {
  * @param o 
  * @returns 
  */
-export function orientationOfTriplet(s0: Vector2, e0: Vector2, o: Vector2): 0|1|2 {
+export function orientationOfTriplet(s0: Vec2, e0: Vec2, o: Vec2): 0|1|2 {
   const result = (e0.y - s0.y) * (o.x - e0.x) - (e0.x - s0.x) * (o.y - e0.y); 
 
   if (result === 0) return 0;
@@ -33,7 +33,7 @@ export function orientationOfTriplet(s0: Vector2, e0: Vector2, o: Vector2): 0|1|
  * @param point 
  * @returns {boolean}
  */
-export function isPointOnSegment(s0: Vector2, e0: Vector2, point: Vector2) { 
+export function isPointOnSegment(s0: Vec2, e0: Vec2, point: Vec2) { 
   return e0.x <= Math.max(s0.x, point.x) &&
          e0.x >= Math.min(s0.x, point.x) && 
          e0.y <= Math.max(s0.y, point.y) &&
@@ -51,7 +51,7 @@ export function isPointOnSegment(s0: Vector2, e0: Vector2, point: Vector2) {
  * @param e1 
  * @returns 
  */
-export function isLineSegmentIntersecting(s0: Vector2, e0: Vector2, s1: Vector2, e1: Vector2): boolean {
+export function isLineSegmentIntersecting(s0: Vec2, e0: Vec2, s1: Vec2, e1: Vec2): boolean {
 
   const o1 = orientationOfTriplet(s0, e0, s1); 
   const o2 = orientationOfTriplet(s0, e0, e1); 
@@ -80,7 +80,7 @@ export function isLineSegmentIntersecting(s0: Vector2, e0: Vector2, s1: Vector2,
  * @param e1 
  * @returns 
  */
-export function calculateIntersectionOfLineSegments(s0: Vector2, e0: Vector2, s1: Vector2,  e1: Vector2): (null | Vector2) {
+export function calculateIntersectionOfLineSegments(s0: Vec2, e0: Vec2, s1: Vec2,  e1: Vec2): (null | Vec2) {
   const det = (e1.x - s1.x) * (e0.y - s0.y) - (e1.y - s1.y) * (e0.x - s0.x);
   
   if (det === 0.0) { // @todo João, não funciona dessa forma, verificar se não é por causa da ordem dos pontos...
@@ -90,7 +90,7 @@ export function calculateIntersectionOfLineSegments(s0: Vector2, e0: Vector2, s1
   const s = ((e1.x - s1.x) * (s1.y - s0.y) - (e1.y - s1.y) * (s1.x - s0.x)) / det;
   // const t = ((e0.x - s0.x) * (s1.y - s0.y) - (e0.y - s0.y) * (s1.x - s0.x)) / det;
 
-  const intersection = new Vector2(0, 0);
+  const intersection = new Vec2(0, 0);
 
   intersection.x = s0.x + (e0.x-s0.x) * s;
   intersection.y = s0.y + (e0.y-s0.y) * s;
@@ -107,7 +107,7 @@ export function calculateIntersectionOfLineSegments(s0: Vector2, e0: Vector2, s1
  * @param angle ângulo em radianos
  * @returns 
  */
-export function rotatePoint(origin: Vector2, point: Vector2, angle: number): Vector2 {
+export function rotatePoint(origin: Vec2, point: Vec2, angle: number): Vec2 {
   const s = Math.sin(angle);
   const c = Math.cos(angle);
 
@@ -148,7 +148,7 @@ export function toDegrees(radians: number): number {
  * @returns `closestX` e `closestY` definem o ponto mais próximo de P,
  * dentro do segmento, com a informação de T é possível saber se esse ponto é A ou B.
  */
-export function closestPointOnSegment(p: Readonly<Vector2>, a: Readonly<Vector2>, b: Readonly<Vector2>): { closestX: number, closestY: number, t: number } {
+export function closestPointOnSegment(p: Readonly<Vec2>, a: Readonly<Vec2>, b: Readonly<Vec2>): { closestX: number, closestY: number, t: number } {
   const ab = b.copy().sub(a);
   
   // lenth mas sem a raíz quadrada, por isso não usamos `ab.length()`
