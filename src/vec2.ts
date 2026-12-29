@@ -151,4 +151,12 @@ export class Vec2 implements IVec2 {
   length(): number {
     return Math.sqrt(this.x * this.x + this.y * this.y);
   }
+
+  /**
+   * Calcula a 'magnitude' ou 'comprimento' do vetor
+   * @returns 
+   */
+  lengthSq(): number {
+    return this.x * this.x + this.y * this.y;
+  }
 }
