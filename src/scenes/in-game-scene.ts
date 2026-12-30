@@ -101,6 +101,12 @@ export class InGameScene extends Scene<AppContext> {
       this.pointer.y = event.clientY;
     });
 
+    canvas.addEventListener('dblclick', () => {
+      if (window.confirm('Recarregar?')) {
+        window.location.reload()
+      }
+    })
+
 
     // @todo joão, apenas código de teste
     this.physicsSolver.entities.push(new PhysicalEntity(new Vec2(265, 200), new Vec2(), new Circle(new Vec2(250, 200), 10, '#FFF')));
@@ -125,7 +131,9 @@ export class InGameScene extends Scene<AppContext> {
     this.paddleRect.y = this.pointer.y - this.marginY;
 
     if (this.paddleLineSegment) {
+      this.paddleLineSegment.start.x = this.paddleRect.x - 40;
       this.paddleLineSegment.start.y = this.paddleRect.y;
+      this.paddleLineSegment.end.x = this.paddleRect.x + 40;
       this.paddleLineSegment.end.y = this.paddleRect.y;
     }
 
@@ -141,7 +149,7 @@ export class InGameScene extends Scene<AppContext> {
     if (this.isUserInteractionRegistered)
     {
       // paddle (renderiza centralizado)
-      drawRect(this.ctx, this.paddleRect.x - this.paddleRect.width / 2, this.paddleRect.y - this.paddleRect.height / 2, this.paddleRect.width, this.paddleRect.height, 'white');
+      // drawRect(this.ctx, this.paddleRect.x - this.paddleRect.width / 2, this.paddleRect.y - this.paddleRect.height / 2, this.paddleRect.width, this.paddleRect.height, 'white');
     }
     else
     {
