@@ -1,4 +1,3 @@
-// @todo João, os projetos flying bird e jogo da velha são referências
 export class AppContext {
     constructor(sceneManager) {
         this.currentTimestamp = 0;

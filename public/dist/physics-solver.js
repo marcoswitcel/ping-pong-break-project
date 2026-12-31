@@ -1,9 +1,9 @@
-import { Vector2 } from './vec2.js';
+import { Vec2 } from './vec2.js';
 // @note João, avaliar qual seria um threashold numericamente apropriado.
 export const IN_MOVEMENT_THREASHOLD = 0.00001;
 export class PhysicsSolver {
     constructor() {
-        this.gravity = new Vector2(0, 9.8);
+        this.gravity = new Vec2(0, 9.8);
         this.friction = 1;
         this.substepping = 1;
         this.entities = [];

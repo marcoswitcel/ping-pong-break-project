@@ -1,4 +1,4 @@
-import { Vector2 } from './vec2.js';
+import { Vec2 } from './vec2.js';
 /**
  * Restringe um 'valor' entre dois limites: valor mínimo e máximo
  * @param value
@@ -79,7 +79,7 @@ export function calculateIntersectionOfLineSegments(s0, e0, s1, e1) {
     }
     const s = ((e1.x - s1.x) * (s1.y - s0.y) - (e1.y - s1.y) * (s1.x - s0.x)) / det;
     // const t = ((e0.x - s0.x) * (s1.y - s0.y) - (e0.y - s0.y) * (s1.x - s0.x)) / det;
-    const intersection = new Vector2(0, 0);
+    const intersection = new Vec2(0, 0);
     intersection.x = s0.x + (e0.x - s0.x) * s;
     intersection.y = s0.y + (e0.y - s0.y) * s;
     return intersection;
@@ -113,4 +113,32 @@ export function rotatePoint(origin, point, angle) {
  */
 export function toDegrees(radians) {
     return radians * (180 / Math.PI);
+}
+/**
+ * Retorna o ponto mais próximo do segmento através de `closestX` e `closestY` e o fator `t` para indicar
+ * a posição ao longo do segmento.
+ *
+ * @param p
+ * @param a
+ * @param b
+ *
+ * @returns `closestX` e `closestY` definem o ponto mais próximo de P,
+ * dentro do segmento, com a informação de T é possível saber se esse ponto é A ou B.
+ */
+export function closestPointOnSegment(p, a, b) {
+    const ab = b.copy().sub(a);
+    // lenth mas sem a raíz quadrada, por isso não usamos `ab.length()`
+    const abLenSq = ab.x * ab.x + ab.y * ab.y;
+    if (abLenSq === 0) {
+        return { closestX: a.x, closestY: a.y, t: 0 };
+    }
+    const ap = p.copy().sub(a);
+    // se no futuro precisar posso expor a posição sem o clamp
+    const rawT = (ap.x * ab.x + ap.y * ab.y) / abLenSq;
+    const t = Math.max(0, Math.min(1, rawT));
+    return {
+        closestX: a.x + t * ab.x,
+        closestY: a.y + t * ab.y,
+        t,
+    };
 }

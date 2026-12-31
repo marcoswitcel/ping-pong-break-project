@@ -1,6 +1,6 @@
 var _a;
 import { IN_MOVEMENT_THREASHOLD } from './physics-solver.js';
-import { Vector2 } from './vec2.js';
+import { Vec2 } from './vec2.js';
 export const symMarkedForRemoval = Symbol('Entity@markedForRemoval:boolean');
 const IdGenerator = {
     id: Math.round(Math.random() * 1000),
@@ -62,7 +62,7 @@ export class PhysicalEntity {
      * @returns
      */
     getCurrentVelocity() {
-        return this.lastDt === 0 ? new Vector2() : this.currentPosition.copy().sub(this.oldPosition).div(this.lastDt);
+        return this.lastDt === 0 ? new Vec2() : this.currentPosition.copy().sub(this.oldPosition).div(this.lastDt);
     }
     /**
      * reporta se a entidade está em estado 'estacionário'

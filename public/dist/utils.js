@@ -43,3 +43,4 @@ export function getTemplateById(id) {
     console.assert(false, `O id '${id}' deveria referenciar um 'template', avaliar...`, element);
     return document.createElement('template');
 }
+export const noop = () => Function.prototype;

@@ -4,7 +4,7 @@ import { PhysicalEntity } from '../physical-entity.js';
 import { PhysicsSolver } from '../physics-solver.js';
 import { drawCircle, drawLine, drawRect, drawText } from '../render.js';
 import { getTemplateById } from '../utils.js';
-import { Vector2 } from '../vec2.js';
+import { Vec2 } from '../vec2.js';
 import { Scene } from './scene.js';
 export class InGameScene extends Scene {
     /**
@@ -52,29 +52,35 @@ export class InGameScene extends Scene {
             this.pointer.y = event.clientY;
         });
         canvas.addEventListener('pointerup', (event) => {
-            this.isUserInteractionRegistered = true;
+            //this.isUserInteractionRegistered = true;
             this.pointer.x = event.clientX;
             this.pointer.y = event.clientY;
         });
         canvas.addEventListener('pointerenter', (event) => {
-            this.isUserInteractionRegistered = true;
+            // @note pointer enter dispara logo ao clicar, 
+            // this.isUserInteractionRegistered = true;
             this.pointer.x = event.clientX;
             this.pointer.y = event.clientY;
         });
         canvas.addEventListener('pointerout', (event) => {
-            this.isUserInteractionRegistered = true;
+            // this.isUserInteractionRegistered = true;
             this.pointer.x = event.clientX;
             this.pointer.y = event.clientY;
         });
         canvas.addEventListener('pointermove', (event) => {
-            this.isUserInteractionRegistered = true;
+            // this.isUserInteractionRegistered = true;
             this.pointer.x = event.clientX;
             this.pointer.y = event.clientY;
         });
+        canvas.addEventListener('dblclick', () => {
+            if (window.confirm('Recarregar?')) {
+                window.location.reload();
+            }
+        });
         // @todo joão, apenas código de teste
-        this.physicsSolver.entities.push(new PhysicalEntity(new Vector2(265, 200), new Vector2(), new Circle(new Vector2(250, 200), 10, '#FFF')));
-        this.physicsSolver.constraints.push(new LineSegmentConstraint(new Vector2(225, 450), new Vector2(305, 450), 1));
-        this.paddleLineSegment = new LineSegmentConstraint(new Vector2(225, 600), new Vector2(305, 600), 1);
+        this.physicsSolver.entities.push(new PhysicalEntity(new Vec2(265, 200), new Vec2(), new Circle(new Vec2(250, 200), 10, '#FFF')));
+        this.physicsSolver.constraints.push(new LineSegmentConstraint(new Vec2(225, 450), new Vec2(305, 450), 1));
+        this.paddleLineSegment = new LineSegmentConstraint(new Vec2(225, 600), new Vec2(305, 600), 1);
         this.physicsSolver.constraints.push(this.paddleLineSegment);
     }
     cleanUp() {
@@ -83,10 +89,14 @@ export class InGameScene extends Scene {
         this.paddleRect.x = this.pointer.x;
         this.paddleRect.y = this.pointer.y - this.marginY;
         if (this.paddleLineSegment) {
+            this.paddleLineSegment.start.x = this.paddleRect.x - 40;
             this.paddleLineSegment.start.y = this.paddleRect.y;
+            this.paddleLineSegment.end.x = this.paddleRect.x + 40;
             this.paddleLineSegment.end.y = this.paddleRect.y;
         }
-        this.physicsSolver.update(this.context.currentDeltaTime / 1000);
+        if (this.isUserInteractionRegistered) {
+            this.physicsSolver.update(this.context.currentDeltaTime / 1000);
+        }
     }
     render(timestamp) {
         if (!this.ctx)
@@ -95,11 +105,13 @@ export class InGameScene extends Scene {
         drawRect(this.ctx, 0, 0, this.ctx.canvas.width, this.ctx.canvas.height, 'blue');
         if (this.isUserInteractionRegistered) {
             // paddle (renderiza centralizado)
-            drawRect(this.ctx, this.paddleRect.x - this.paddleRect.width / 2, this.paddleRect.y - this.paddleRect.height / 2, this.paddleRect.width, this.paddleRect.height, 'white');
+            // drawRect(this.ctx, this.paddleRect.x - this.paddleRect.width / 2, this.paddleRect.y - this.paddleRect.height / 2, this.paddleRect.width, this.paddleRect.height, 'white');
         }
         else {
             drawText(this.ctx, 'Por favor, toque na tela', 250, 250, 18);
         }
+        if (!this.isUserInteractionRegistered)
+            return;
         for (let i = 0; i < this.physicsSolver.entities.length; i++) {
             const entity = this.physicsSolver.entities[i];
             drawCircle(this.ctx, entity.currentPosition.x, entity.currentPosition.y, entity.shape.radius, entity.shape.color);

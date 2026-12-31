@@ -2,7 +2,7 @@
  * Vector de dois componentes.
  * Usado para vários fins, especialmente: representar posição, direção e forças em simulações.
  */
-export class Vector2 {
+export class Vec2 {
     /**
      * Construtor default, montar um objeto com zeros
      *
@@ -59,7 +59,7 @@ export class Vector2 {
      * @returns
      */
     copy() {
-        return new Vector2(this.x, this.y);
+        return new Vec2(this.x, this.y);
     }
     /**
      * seta os valores do vetor
@@ -79,7 +79,7 @@ export class Vector2 {
         if (length > 0) {
             return this.copy().div(length);
         }
-        return new Vector2(0, 0);
+        return new Vec2(0, 0);
     }
     /**
      * Normaliza o próprio vetor
@@ -107,5 +107,12 @@ export class Vector2 {
      */
     length() {
         return Math.sqrt(this.x * this.x + this.y * this.y);
+    }
+    /**
+     * Calcula a 'magnitude' ou 'comprimento' do vetor
+     * @returns
+     */
+    lengthSq() {
+        return this.x * this.x + this.y * this.y;
     }
 }
