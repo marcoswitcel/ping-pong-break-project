@@ -74,28 +74,29 @@ export class InGameScene extends Scene<AppContext> {
     });
     
     canvas.addEventListener('pointerup', (event) => {
-      this.isUserInteractionRegistered = true;
+      //this.isUserInteractionRegistered = true;
   
       this.pointer.x = event.clientX;
       this.pointer.y = event.clientY;
     });
     
     canvas.addEventListener('pointerenter', (event) => {
-      this.isUserInteractionRegistered = true;
+      // @note pointer enter dispara logo ao clicar, 
+      // this.isUserInteractionRegistered = true;
   
       this.pointer.x = event.clientX;
       this.pointer.y = event.clientY;
     });
     
     canvas.addEventListener('pointerout', (event) => {
-      this.isUserInteractionRegistered = true;
+      // this.isUserInteractionRegistered = true;
   
       this.pointer.x = event.clientX;
       this.pointer.y = event.clientY;
     });
     
     canvas.addEventListener('pointermove', (event) => {
-      this.isUserInteractionRegistered = true;
+      // this.isUserInteractionRegistered = true;
   
       this.pointer.x = event.clientX;
       this.pointer.y = event.clientY;
@@ -137,7 +138,9 @@ export class InGameScene extends Scene<AppContext> {
       this.paddleLineSegment.end.y = this.paddleRect.y;
     }
 
-    this.physicsSolver.update(this.context.currentDeltaTime / 1000);
+    if (this.isUserInteractionRegistered) {
+      this.physicsSolver.update(this.context.currentDeltaTime / 1000);
+    }
   }
 
   public render(timestamp: number): void {
@@ -155,6 +158,8 @@ export class InGameScene extends Scene<AppContext> {
     {
       drawText(this.ctx, 'Por favor, toque na tela', 250, 250, 18);
     }
+
+    if (!this.isUserInteractionRegistered) return;
 
     for (let i = 0; i < this.physicsSolver.entities.length; i++) {
       const entity = this.physicsSolver.entities[i];
