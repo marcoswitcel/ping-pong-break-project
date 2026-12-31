@@ -1,11 +1,11 @@
-import { Vector2 } from './vec2.js';
+import { Vec2 } from './vec2.js';
 
 
 export class Circle {
   /**
    * Posição do centro do círculo
    */
-  position: Vector2;
+  position: Vec2;
   
   /**
    * Raio
@@ -23,7 +23,7 @@ export class Circle {
    * @param radius 
    * @param color 
    */
-  constructor(position: Vector2, radius: number, color: string) {
+  constructor(position: Vec2, radius: number, color: string) {
     this.position = position;
     this.radius = radius;
     this.color = color;

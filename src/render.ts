@@ -1,4 +1,4 @@
-import { Vector2 } from './vec2.js';
+import { Vec2 } from './vec2.js';
 
 /**
  * 
@@ -78,7 +78,7 @@ export function drawCircle(ctx: CanvasRenderingContext2D, x: number, y: number, 
  * @param strokeStyle 
  * @param lineWidth 
  */
-export function drawLine(ctx: CanvasRenderingContext2D, pointA: Vector2, pointB: Vector2, strokeStyle = '#FFFFFF', lineWidth = 1) {
+export function drawLine(ctx: CanvasRenderingContext2D, pointA: Vec2, pointB: Vec2, strokeStyle = '#FFFFFF', lineWidth = 1) {
   ctx.beginPath();
   ctx.moveTo(pointA.x, pointA.y);
   ctx.lineTo(pointB.x, pointB.y);

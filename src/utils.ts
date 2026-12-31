@@ -52,3 +52,5 @@ export function getTemplateById(id: string): HTMLTemplateElement {
   
   return document.createElement('template');
 }
+
+export const noop = <Type>(): Type => Function.prototype as Type;

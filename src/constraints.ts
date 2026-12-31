@@ -1,6 +1,6 @@
 import { PhysicalEntity } from './physical-entity.js';
-import { calculateIntersectionOfLineSegments, isLineSegmentIntersecting, rotatePoint } from './math.js';
-import { Vector2 } from './vec2.js';
+import { calculateIntersectionOfLineSegments, closestPointOnSegment, isLineSegmentIntersecting, rotatePoint } from './math.js';
+import { Vec2 } from './vec2.js';
 
 export type ConstraintReportHandler =  (a: PhysicalEntity, c: Constraint) => void;
 
@@ -16,7 +16,7 @@ export class Constraint {
 
 export class CircleConstraint extends Constraint {
 
-  position: Vector2;
+  position: Vec2;
 
   radius: number;
 
@@ -25,7 +25,7 @@ export class CircleConstraint extends Constraint {
    * @param position 
    * @param radius 
    */
-  constructor(position: Vector2, radius: number) {
+  constructor(position: Vec2, radius: number) {
     super();
 
     this.position = position;
@@ -54,7 +54,7 @@ export class RectangleConstraint extends Constraint {
   /**
    * position - centro do retângulo 
    */
-  position: Vector2;
+  position: Vec2;
   
   /**
    * width  
@@ -83,7 +83,7 @@ export class RectangleConstraint extends Constraint {
    * @param height
    * @param rotation
    */
-  constructor(position: Vector2, width: number, height: number, rotation: number, collisionElasticity: number = 1) {
+  constructor(position: Vec2, width: number, height: number, rotation: number, collisionElasticity: number = 1) {
     super();
 
     this.position = position;
@@ -131,11 +131,11 @@ export class LineSegmentConstraint extends Constraint {
   /**
    * start 
    */
-  start: Vector2;
+  start: Vec2;
   /**
    * end 
    */
-  end: Vector2;
+  end: Vec2;
   /**
    * rotation 
    */
@@ -147,7 +147,7 @@ export class LineSegmentConstraint extends Constraint {
    * @param end 
    * @param collisionElasticity
    */
-  constructor(start: Vector2, end: Vector2, collisionElasticity: number = 1) {
+  constructor(start: Vec2, end: Vec2, collisionElasticity: number = 1) {
     super();
 
     this.start = start;
@@ -161,44 +161,59 @@ export class LineSegmentConstraint extends Constraint {
    * @param reportConstraint
    */
   applyConstraint(entities: PhysicalEntity[], reportConstraint: ((a: PhysicalEntity, c: Constraint) => void)|null): void {
+    const abX = this.end.x - this.start.x;
+    const abY = this.end.y - this.start.y;
+    const len = Math.hypot(abX, abY) || 1;
+    
     // @wip João, a constraint de linha é sensível e facilmente a bola atravessa a linha.
     // Um exemplo é quando a bola está perto da borda e a bola branca a atinge com velocidade elevada.
     // Acredito que o sistema de colisão das bolas a empurra para fora da constraint da linha...
     // @note 19/02/2025 Foi invertido a ordem das validações e a questão supracitada parece ter se resolvido...
     // No entando outro tipo de defeito foi observador com relação a aplicação de restrições de linhas em casos onde
     // mais de uma linha é cruzada simultâneamente.
-    for (const entity of entities) {
-      const radiusDir =  entity.currentPosition.copy().sub(entity.oldPosition).normalize().mul(entity.shape.radius);
-      // @todo João, avaliar como considerar a borda do círculo. Por hora fiz assim.
-      // @todo João, tentar dessa forma https://stackoverflow.com/questions/61429553/how-to-find-perpendicular-line-of-given-2-point
-      const currentPositionPlusRadius = entity.currentPosition.copy().add(radiusDir); 
-      if (isLineSegmentIntersecting(this.start, this.end, entity.oldPosition, currentPositionPlusRadius)) {
-        const pi = calculateIntersectionOfLineSegments(this.start, this.end, entity.oldPosition, currentPositionPlusRadius);
-        
-        console.assert(pi !== null, "não deveria ser nullo");
-        if (pi === null) throw new Error("não deveria ser nullo")
-        
-        // @url https://stackoverflow.com/questions/1211212/how-to-calculate-an-angle-from-three-points#31334882
-        const quarterOfCircle = Math.PI / 2;
-        const lineSegmentPart = this.start.copy();
-        const result = Math.atan2(lineSegmentPart.y - pi.y, lineSegmentPart.x - pi.x) - Math.atan2(entity.oldPosition.y - pi.y, entity.oldPosition.x - pi.x);
+    for (let i = 0; i < entities.length; i++) {
+      const entity = entities[i];
+      const radius = entity.shape.radius;
+      const currentPosition = entity.currentPosition;
+      const { closestX, closestY } = closestPointOnSegment(currentPosition, this.start, this.end);
 
-        const angle = (result > quarterOfCircle) ? Math.PI + (result - quarterOfCircle) * 2 : Math.PI - (quarterOfCircle - result) * 2;
-        
-        const currentPosition = entity.currentPosition.copy();
-        // antes era rotacionado ao redor de 'pi' (point of intersection)
-        rotatePoint(currentPosition, entity.currentPosition, angle);
-        rotatePoint(currentPosition, entity.oldPosition, angle);
+      let nx = currentPosition.x - closestX;
+      let ny = currentPosition.y - closestY;
 
-        const force = entity.oldPosition.copy().sub(entity.currentPosition);
-        const length = force.length();
-        force.normalize().mul(length * this.collisionElasticity);
+      let distSq = nx * nx + ny * ny;
 
-        entity.oldPosition = entity.currentPosition.copy().add(force);
+      if (distSq <= radius * radius) {
+        let dist = Math.sqrt(distSq);
 
-        /**
-         * @note Mesmo problema do report de colisão, deve duplicar... resolver isso.
-         */
+        // Fallback se o centro estiver exatamente sobre o segmento
+        if (dist === 0) {
+          nx = -abY / len;
+          ny = abX / len;
+          dist = 0;
+        } else {
+          nx /= dist;
+          ny /= dist;
+        }
+
+        // 1. Despenetração (empurra para fora da borda do segmento)
+        const penetration = radius - dist;
+        currentPosition.x += nx * penetration;
+        currentPosition.y += ny * penetration;
+
+        // 2. Reflexão da velocidade implícita (Verlet: v = pos - old)
+        const vx = currentPosition.x - entity.oldPosition.x;
+        const vy = currentPosition.y - entity.oldPosition.y;
+        const vn = vx * nx + vy * ny;
+
+        // Só reflete se estiver indo contra a normal
+        if (vn < 0) {
+          const e = this.collisionElasticity;
+          const rvx = vx - (1 + e) * vn * nx;
+          const rvy = vy - (1 + e) * vn * ny;
+          entity.oldPosition.x = currentPosition.x - rvx;
+          entity.oldPosition.y = currentPosition.y - rvy;
+        }
+
         if (reportConstraint) {
           reportConstraint(entity, this);
         }
